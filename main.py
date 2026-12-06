@@ -18,6 +18,9 @@ OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
+    # Self-check the competition gate before writing: one line, 1-280 chars.
+    if not (1 <= len(JOKE) <= 280) or "\n" in JOKE:
+        raise ValueError("joke must be a single line of 1-280 characters")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(JOKE)
